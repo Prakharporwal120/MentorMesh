@@ -1,0 +1,38 @@
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+*.sqlite3
+*.db
+!*.example.db
+
+# Node & Frontend
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment and Secrets
+.env
+.env.local
+.env.*.local
+*.env
+
+# IDE & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
