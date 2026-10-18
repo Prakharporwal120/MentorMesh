@@ -121,15 +121,19 @@ export default function LandingPage() {
             </span>
           </h1>
 
+          
           <p style={{
             fontSize: 'clamp(1.05rem, 2vw, 1.25rem)',
             color: '#cbd5e1',
             maxWidth: '780px',
             margin: '0 auto 2.25rem auto',
-            lineHeight: 1.6
+            lineHeight: 1.7
           }}>
-            MentorMesh AI connects skills, people, mentors, startups, and career opportunities through explainable AI-powered recommendations.
+            MentorMesh AI helps students discover career opportunities,
+            connect with experienced mentors, build valuable skills,
+            and turn their ideas into meaningful careers.
           </p>
+
 
           {/* Primary Action Buttons */}
           <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '3rem' }}>

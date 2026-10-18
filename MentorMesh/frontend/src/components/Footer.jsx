@@ -39,7 +39,9 @@ export default function Footer() {
             <p style={{ fontSize: '0.875rem', lineHeight: 1.6, marginBottom: '1rem', color: 'var(--color-gray-300)' }}>
               <strong>Discover Your Potential. Connect with Opportunity.</strong>
               <br />
-              Connecting students, professionals, startup founders, mentors, recruiters, and educational institutions through transparent, explainable skill-based matching.
+              
+Helping students, mentors, alumni, and startups discover meaningful connections through transparent, skill-based recommendations and career opportunities.
+
             </p>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.75rem', color: '#4ade80' }}>
               <ShieldCheck size={14} /> Opportunity Graph AI™ Engine Active & Verified
