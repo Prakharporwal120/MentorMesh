@@ -296,3 +296,55 @@ All detailed project specifications, architectural guides, and strategy document
 1. **Synthetic Demo Data:** All student profiles, mentor biographies, startup ideas, and opportunity postings in development are synthetic records designed to test the Opportunity Graph matching heuristics. None represent verified live employment or actual companies.
 2. **Deterministic Heuristic Scores:** Match percentages (0–100%) and skill-gap recommendations are explainable algorithmic heuristics based on self-reported and listing requirements; they do not guarantee selection or employment.
 3. **Credentials & Secrets:** Development uses placeholder secrets in `.env.example`. In production, supply cryptographically strong random strings for `JWT_SECRET` and genuine database credentials.
+
+## Changes Made — Paid Mentorship Marketplace
+
+ Paid Mentorship Marketplace
+- Added a mentorship marketplace where mentors can publish paid mentorship offerings.
+- Students can browse available offerings and create bookings.
+- Mentors can deactivate their offerings.
+
+ Platform Commission and Revenue Model
+- Added a configurable platform commission system.
+- Default platform commission is **20%**.
+- Mentor share is **80%** of the session price, before any applicable adjustments.
+- Commission is configured using `MENTORMESH_COMMISSION_BPS=2000`.
+- Financial amounts are stored in integer paise.
+
+**Example:** For a ₹1,000 mentorship session, the platform commission is ₹200 and the mentor share is ₹800.
+
+ Booking and Demo Payment Flow
+- Added booking creation and booking completion endpoints.
+- Added a demo payment endpoint for development and testing.
+- Booking records track payment status, booking status, commission, mentor share, and payout status.
+
+**Note:** The current payment flow is for demonstration only. It does not process real payments or transfer money to mentors.
+
+ Mentor Earnings and Admin Revenue
+- Added an endpoint to view mentor earnings.
+- Added an admin revenue endpoint with administrator access restrictions.
+- Added financial ledger records for tracking platform commission and mentor share.
+
+ Backend Changes
+- Added `MentorOffering` and `PaidBooking` database models.
+- Added the marketplace API router in `backend/app/routers/marketplace.py`.
+- Registered the marketplace router in `backend/app/main.py`.
+- Added marketplace backend tests in `backend/tests/test_marketplace.py`.
+
+ Frontend Changes
+- Added `frontend/src/pages/MentorMarketplacePage.jsx`.
+- Added marketplace API methods in `frontend/src/services/api.js`.
+- Added the protected `/mentorship-marketplace` route in `frontend/src/App.jsx`.
+- Updated `frontend/src/pages/PricingPage.jsx` with business-model information.
+
+ Configuration Changes
+Added the following environment variables to `backend/.env.example`:
+
+- `MENTORMESH_COMMISSION_BPS=2000` — sets the default platform commission to 20%.
+- `MENTORMESH_ALLOW_DEMO_PAYMENTS=true` — configures the demo payment feature.
+
+ Testing and Production Readiness
+- Added a dedicated marketplace test file.
+- Run the marketplace tests before documenting them as passing.
+- A production launch still requires real payment gateway integration, verified payment webhooks, refunds and dispute handling, secure mentor payouts, and appropriate database migrations.
+
