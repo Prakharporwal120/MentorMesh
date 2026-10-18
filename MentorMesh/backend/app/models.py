@@ -351,3 +351,54 @@ class TrustReport(Base):
 
     reporter = relationship("User", back_populates="reports_submitted")
 
+class MentorOffering(Base):
+    __tablename__ = "mentor_offerings"
+
+    id = Column(Integer, primary_key=True, index=True)
+    mentor_id = Column(
+        Integer, ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False, index=True
+    )
+    title = Column(String(160), nullable=False)
+    description = Column(Text, nullable=True)
+    duration_minutes = Column(Integer, nullable=False, default=45)
+    price_paise = Column(Integer, nullable=False)
+    is_active = Column(Boolean, nullable=False, default=True)
+    created_at = Column(DateTime, default=utc_now)
+    updated_at = Column(DateTime, default=utc_now, onupdate=utc_now)
+
+    mentor = relationship("User", foreign_keys=[mentor_id])
+
+
+class PaidBooking(Base):
+    __tablename__ = "paid_bookings"
+
+    id = Column(Integer, primary_key=True, index=True)
+    mentee_id = Column(
+        Integer, ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False, index=True
+    )
+    mentor_id = Column(
+        Integer, ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False, index=True
+    )
+    offering_id = Column(
+        Integer, ForeignKey("mentor_offerings.id", ondelete="RESTRICT"),
+        nullable=False, index=True
+    )
+    amount_paise = Column(Integer, nullable=False)
+    commission_bps = Column(Integer, nullable=False, default=2000)
+    commission_paise = Column(Integer, nullable=False)
+    mentor_share_paise = Column(Integer, nullable=False)
+    booking_status = Column(
+        String(30), nullable=False, default="pending_payment"
+    )
+    payment_status = Column(String(30), nullable=False, default="unpaid")
+    payout_status = Column(String(30), nullable=False, default="not_ready")
+    payment_mode = Column(String(30), nullable=False, default="demo")
+    created_at = Column(DateTime, default=utc_now)
+    updated_at = Column(DateTime, default=utc_now, onupdate=utc_now)
+
+    mentee = relationship("User", foreign_keys=[mentee_id])
+    mentor = relationship("User", foreign_keys=[mentor_id])
+    offering = relationship("MentorOffering", foreign_keys=[offering_id])

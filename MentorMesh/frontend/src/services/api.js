@@ -225,6 +225,43 @@ export const api = {
     })
   },
 
+  // Paid mentorship marketplace
+  marketplace: {
+    listOfferings: () =>
+      apiRequest('/api/marketplace/offerings'),
+
+    createOffering: (data) =>
+      apiRequest('/api/marketplace/offerings', {
+        method: 'POST',
+        body: JSON.stringify(data)
+      }),
+
+    createBooking: (offering_id) =>
+      apiRequest('/api/marketplace/bookings', {
+        method: 'POST',
+        body: JSON.stringify({ offering_id })
+      }),
+
+    demoPay: (bookingId) =>
+      apiRequest(`/api/marketplace/bookings/${bookingId}/demo-pay`, {
+        method: 'POST'
+      }),
+
+    completeBooking: (bookingId) =>
+      apiRequest(`/api/marketplace/bookings/${bookingId}/complete`, {
+        method: 'PATCH'
+      }),
+
+    myBookings: () =>
+      apiRequest('/api/marketplace/my-bookings'),
+
+    mentorEarnings: () =>
+      apiRequest('/api/marketplace/mentor-earnings'),
+
+    adminRevenue: () =>
+      apiRequest('/api/marketplace/admin-revenue')
+  },
+
   // Preserved AlumniLink & Mentorship Directory
   alumni: {
     getAll: (params = {}) => {
