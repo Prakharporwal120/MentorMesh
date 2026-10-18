@@ -100,3 +100,17 @@ def test_unauthorized_user_cannot_update_request(client, test_student, test_alum
         headers=student_auth_headers
     )
     assert res.status_code == 403
+
+
+
+def test_create_request_without_authentication_fails(client):
+    response = client.post(
+        "/api/requests",
+        json={
+            "alumni_id": 1,
+            "topic": "Career Guidance",
+            "message": "I would like advice on my career."
+        }
+    )
+
+    assert response.status_code == 401
