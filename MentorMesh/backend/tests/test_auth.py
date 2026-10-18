@@ -68,3 +68,27 @@ def test_get_current_user_profile(client, test_student, student_auth_headers):
 def test_unauthorized_access_fails(client):
     response = client.get("/api/auth/me")
     assert response.status_code == 401
+
+
+
+def test_login_unknown_email_fails(client):
+    response = client.post(
+        "/api/auth/login",
+        json={
+            "email": "unknown_user@university.edu",
+            "password": "password123"
+        }
+    )
+
+    assert response.status_code == 401
+    assert "Invalid email or password" in response.json()["detail"]
+
+
+
+def test_login_missing_password_returns_422(client, test_student):
+    response = client.post(
+        "/api/auth/login",
+        json={"email": test_student.email}
+    )
+
+    assert response.status_code == 422
