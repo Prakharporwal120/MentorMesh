@@ -5,6 +5,43 @@
 
 MentorMesh AI transforms the traditional, fragmented job board and college placement model into an explainable, relationship-driven ecosystem. Powered by the **Opportunity Graph AI™**, it connects students, skilled job seekers, startup founders, alumni mentors, recruiters, and educational institutions through transparent, skill-based matching and actionable career roadmaps.
 
+
+## 🚀 Live Demo & Deployment
+
+Explore the deployed MentorMesh application:
+
+| Component | Link |
+|---|---|
+| **Live Frontend** | [https://mentormesh-ai-web.onrender.com](https://mentormesh-ai-web.onrender.com) |
+| **Backend API** | [https://mentormesh-ai-api.onrender.com](https://mentormesh-ai-api.onrender.com) |
+| **Interactive API Documentation** | [Swagger UI](https://mentormesh-ai-api.onrender.com/docs) |
+
+**Deployment:** Frontend and backend are hosted on Render's free tier. The backend may take a little time to respond after an idle period because free instances can spin down.
+
+> **Current AI mode:** The deployed app is configured to use the deterministic provider by default. The codebase includes optional OpenAI/Gemini provider adapters, but live third-party LLM responses require the relevant API key and configuration. The career and matching features should not be described as using a live LLM unless that integration is configured.
+
+---
+
+## 🤝 Project Background & Contributions
+
+MentorMesh began as a collaborative group project. The original project foundation includes the opportunity discovery and application workflow, alumni mentorship network, startup/team collaboration tools, skill-gap roadmaps, recruiter and college dashboards, trust-and-safety concepts, and the core React + FastAPI architecture.
+
+This repository is a personal fork used to independently develop, test, document, and deploy additional improvements while keeping the original project history intact. The enhancements in this fork build on the original MentorMesh work rather than replacing its contribution.
+
+### Additional engineering work in this fork
+
+- Added a profile-grounded AI career-advisory service with a lightweight TF-IDF retrieval approach (RAG-style retrieval; not a neural-embedding vector database).
+- Added optional provider adapters for OpenAI and Gemini, with deterministic mode available as the default fallback.
+- Improved explainable skill/opportunity matching and related backend service organization.
+- Added backend and frontend Docker configuration, including a frontend Nginx configuration.
+- Added and updated architecture and upgrade documentation, environment examples, and tests.
+- Improved frontend API configuration through `VITE_API_BASE_URL`, corrected marketplace API path handling, and updated CORS configuration for the deployed frontend.
+
+The original project's modules and the additional work above are documented separately in the codebase so that the project's evolution remains clear.
+
+---
+
+
 ---
 
 ## 🌟 Core Modules & Differentiators
@@ -278,16 +315,16 @@ npm run build
 
 ## 📚 Detailed Documentation
 
-All detailed project specifications, architectural guides, and strategy documents are located in the [`docs/`](file:///c:/Users/Lenovo/Downloads/MentorMesh-main/MentorMesh-main/docs/) directory:
+All detailed project specifications, architectural guides, and strategy documents are located in the [`docs/`](docs/) directory:
 
-- [**docs/PRODUCT_REQUIREMENTS.md**](file:///c:/Users/Lenovo/Downloads/MentorMesh-main/MentorMesh-main/docs/PRODUCT_REQUIREMENTS.md) — Comprehensive PRD with user personas, user journeys, and feature specifications.
-- [**docs/ARCHITECTURE.md**](file:///c:/Users/Lenovo/Downloads/MentorMesh-main/MentorMesh-main/docs/ARCHITECTURE.md) — High-level system architecture, service layer breakdown, and deployment topology.
-- [**docs/DATABASE_SCHEMA.md**](file:///c:/Users/Lenovo/Downloads/MentorMesh-main/MentorMesh-main/docs/DATABASE_SCHEMA.md) — Relational schema reference with all 15 tables, fields, constraints, and foreign keys.
-- [**docs/API_GUIDE.md**](file:///c:/Users/Lenovo/Downloads/MentorMesh-main/MentorMesh-main/docs/API_GUIDE.md) — REST API reference with endpoints, sample payloads, and responses.
-- [**docs/BUSINESS_MODEL.md**](file:///c:/Users/Lenovo/Downloads/MentorMesh-main/MentorMesh-main/docs/BUSINESS_MODEL.md) — Monetization strategy, tiered subscription pricing, unit economics, and validation hypotheses.
-- [**docs/DEMO_SCRIPT.md**](file:///c:/Users/Lenovo/Downloads/MentorMesh-main/MentorMesh-main/docs/DEMO_SCRIPT.md) — Step-by-step evaluator presentation script covering all 6 personas.
-- [**docs/TEST_REPORT.md**](file:///c:/Users/Lenovo/Downloads/MentorMesh-main/MentorMesh-main/docs/TEST_REPORT.md) — Test execution report detailing all 48 test assertions and verification results.
-- [**docs/ROADMAP.md**](file:///c:/Users/Lenovo/Downloads/MentorMesh-main/MentorMesh-main/docs/ROADMAP.md) — Near-term commercialization and long-term enterprise institutional roadmap.
+- [**docs/PRODUCT_REQUIREMENTS.md**](docs/PRODUCT_REQUIREMENTS.md) — Comprehensive PRD with user personas, user journeys, and feature specifications.
+- [**docs/ARCHITECTURE.md**](docs/ARCHITECTURE.md) — High-level system architecture, service layer breakdown, and deployment topology.
+- [**docs/DATABASE_SCHEMA.md**](docs/DATABASE_SCHEMA.md) — Relational schema reference with all 15 tables, fields, constraints, and foreign keys.
+- [**docs/API_GUIDE.md**](docs/API_GUIDE.md) — REST API reference with endpoints, sample payloads, and responses.
+- [**docs/BUSINESS_MODEL.md**](docs/BUSINESS_MODEL.md) — Monetization strategy, tiered subscription pricing, unit economics, and validation hypotheses.
+- [**docs/DEMO_SCRIPT.md**](docs/DEMO_SCRIPT.md) — Step-by-step evaluator presentation script covering all 6 personas.
+- [**docs/TEST_REPORT.md**](docs/TEST_REPORT.md) — Test execution report detailing all 48 test assertions and verification results.
+- [**docs/ROADMAP.md**](docs/ROADMAP.md) — Near-term commercialization and long-term enterprise institutional roadmap.
 
 ---
 
