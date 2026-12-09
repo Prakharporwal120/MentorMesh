@@ -1,15 +1,13 @@
 // Centralized API Service for MentorMesh AI & MentorMesh
 
-const API_BASE = '/api';
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '');
 
-export const getStoredToken = () => localStorage.getItem('mentormesh_token') || localStorage.getItem('mentormesh_token');
+export const getStoredToken = () => localStorage.getItem('mentormesh_token');
 
 export const setStoredToken = (token) => {
   if (token) {
     localStorage.setItem('mentormesh_token', token);
-    localStorage.setItem('mentormesh_token', token);
   } else {
-    localStorage.removeItem('mentormesh_token');
     localStorage.removeItem('mentormesh_token');
   }
 };
@@ -228,38 +226,38 @@ export const api = {
   // Paid mentorship marketplace
   marketplace: {
     listOfferings: () =>
-      apiRequest('/api/marketplace/offerings'),
+      apiRequest('/marketplace/offerings'),
 
     createOffering: (data) =>
-      apiRequest('/api/marketplace/offerings', {
+      apiRequest('/marketplace/offerings', {
         method: 'POST',
         body: JSON.stringify(data)
       }),
 
     createBooking: (offering_id) =>
-      apiRequest('/api/marketplace/bookings', {
+      apiRequest('/marketplace/bookings', {
         method: 'POST',
         body: JSON.stringify({ offering_id })
       }),
 
     demoPay: (bookingId) =>
-      apiRequest(`/api/marketplace/bookings/${bookingId}/demo-pay`, {
+      apiRequest(`/marketplace/bookings/${bookingId}/demo-pay`, {
         method: 'POST'
       }),
 
     completeBooking: (bookingId) =>
-      apiRequest(`/api/marketplace/bookings/${bookingId}/complete`, {
+      apiRequest(`/marketplace/bookings/${bookingId}/complete`, {
         method: 'PATCH'
       }),
 
     myBookings: () =>
-      apiRequest('/api/marketplace/my-bookings'),
+      apiRequest('/marketplace/my-bookings'),
 
     mentorEarnings: () =>
-      apiRequest('/api/marketplace/mentor-earnings'),
+      apiRequest('/marketplace/mentor-earnings'),
 
     adminRevenue: () =>
-      apiRequest('/api/marketplace/admin-revenue')
+      apiRequest('/marketplace/admin-revenue')
   },
 
   // Preserved AlumniLink & Mentorship Directory
