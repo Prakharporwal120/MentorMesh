@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0f172a"/><stop offset="1" stop-color="#312e81"/></linearGradient><linearGradient id="node" x2="1" y2="1"><stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#4f46e5"/></linearGradient><filter id="shadow"><feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="6"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="1400" height="700" rx="28" fill="url(#bg)"/>
+<text x="700" y="58" fill="#fff" font-family="Arial" font-size="34" font-weight="700" text-anchor="middle">FROM SIGN-UP TO CAREER MOMENTUM</text>
+<text x="700" y="91" fill="#c7d2fe" font-family="Arial" font-size="17" text-anchor="middle">A guided journey through the MentorMesh ecosystem</text>
+<g filter="url(#shadow)" font-family="Arial" text-anchor="middle">
+ <rect x="510" y="130" width="380" height="70" rx="18" fill="url(#node)"/><text x="700" y="173" fill="#fff" font-size="22" font-weight="700">① Create account / Sign in</text>
+ <rect x="510" y="255" width="380" height="70" rx="18" fill="#0e7490"/><text x="700" y="298" fill="#fff" font-size="22" font-weight="700">② Build profile & add skills</text>
+ <path d="M700 200V255M690 244L700 255L710 244" stroke="#a5b4fc" stroke-width="4" fill="none"/>
+ <path d="M700 325V365M690 354L700 365L710 354" stroke="#a5b4fc" stroke-width="4" fill="none"/>
+ <path d="M700 365L210 430M700 365L535 430M700 365L865 430M700 365L1190 430" stroke="#a5b4fc" stroke-width="3" fill="none"/>
+ <rect x="75" y="430" width="270" height="105" rx="18" fill="#164e63" stroke="#67e8f9" stroke-width="2"/><text x="210" y="472" fill="#cffafe" font-size="20" font-weight="700">③ Discover</text><text x="210" y="503" fill="#fff" font-size="16">Jobs • Internships • Projects</text>
+ <rect x="400" y="430" width="270" height="105" rx="18" fill="#4c1d95" stroke="#c4b5fd" stroke-width="2"/><text x="535" y="472" fill="#ede9fe" font-size="20" font-weight="700">④ Connect</text><text x="535" y="503" fill="#fff" font-size="16">Mentors • Alumni • Teams</text>
+ <rect x="730" y="430" width="270" height="105" rx="18" fill="#065f46" stroke="#6ee7b7" stroke-width="2"/><text x="865" y="472" fill="#d1fae5" font-size="20" font-weight="700">⑤ Improve</text><text x="865" y="503" fill="#fff" font-size="16">Skill gaps • Learning paths</text>
+ <rect x="1055" y="430" width="270" height="105" rx="18" fill="#92400e" stroke="#fcd34d" stroke-width="2"/><text x="1190" y="472" fill="#fef3c7" font-size="20" font-weight="700">⑥ Collaborate</text><text x="1190" y="503" fill="#fff" font-size="16">Startup • Co-founder • Ideas</text>
+ <path d="M210 535L210 590H1190V535M535 535V590M865 535V590" fill="none" stroke="#a5b4fc" stroke-width="3"/>
+ <rect x="430" y="590" width="540" height="70" rx="18" fill="#f8fafc"/><text x="700" y="633" fill="#312e81" font-size="22" font-weight="700">⑦ Track progress • Learn • Grow</text>
+</g></svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#080f25"/><stop offset=".55" stop-color="#172554"/><stop offset="1" stop-color="#312e81"/></linearGradient>
+ <linearGradient id="violet" x2="1" y2="1"><stop stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+ <linearGradient id="cyan" x2="1" y2="1"><stop stop-color="#a5f3fc"/><stop offset="1" stop-color="#0891b2"/></linearGradient>
+ <linearGradient id="pink" x2="1" y2="1"><stop stop-color="#fbcfe8"/><stop offset="1" stop-color="#db2777"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fde68a"/><stop offset="1" stop-color="#d97706"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="18"/></filter>
+ <filter id="shadow" x="-40%" y="-40%" width="180%" height="200%"><feGaussianBlur in="SourceAlpha" stdDeviation="10"/><feOffset dy="18"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1400" height="760" rx="34" fill="url(#bg)"/>
+<g opacity=".12" stroke="#bfdbfe"><path d="M0 120H1400M0 240H1400M0 360H1400M0 480H1400M0 600H1400"/><path d="M140 0V760M280 0V760M420 0V760M560 0V760M700 0V760M840 0V760M980 0V760M1120 0V760M1260 0V760"/></g>
+<circle cx="700" cy="365" r="230" fill="#8b5cf6" opacity=".18" filter="url(#glow)"/>
+<g fill="none" stroke="#67e8f9" stroke-width="3" stroke-dasharray="9 12" opacity=".8"><path d="M700 365L310 205"/><path d="M700 365L1090 205"/><path d="M700 390L310 570"/><path d="M700 390L1090 570"/></g>
+<g filter="url(#shadow)">
+ <g transform="translate(540 235)">
+  <path d="M0 105L160 15L320 105L160 198Z" fill="#312e81" stroke="#c4b5fd" stroke-width="2"/>
+  <path d="M0 105V285L160 380V198Z" fill="#1e1b4b"/><path d="M320 105V285L160 380V198Z" fill="#3730a3"/>
+  <path d="M0 105L160 15L320 105L160 198Z" fill="url(#violet)" stroke="#ddd6fe" stroke-width="3"/>
+  <path d="M73 105L160 56L247 105L160 155Z" fill="#1e1b4b"/>
+  <circle cx="160" cy="104" r="39" fill="#fff"/><path d="M140 106L154 120L182 87" fill="none" stroke="#7c3aed" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="160" y="244" fill="#fff" font-size="28" font-family="Arial" font-weight="700" text-anchor="middle">MENTORMESH AI</text>
+  <text x="160" y="278" fill="#c7d2fe" font-size="17" font-family="Arial" text-anchor="middle">CAREER INTELLIGENCE HUB</text>
+  <path d="M55 315H265" stroke="#a5b4fc" stroke-width="3" opacity=".6"/>
+  <text x="160" y="347" fill="#c4b5fd" font-size="15" font-family="Arial" text-anchor="middle">CONNECT • LEARN • GROW</text>
+ </g>
+ <g transform="translate(135 100)">
+  <path d="M0 60L135 0L270 60L135 120Z" fill="#155e75"/><path d="M0 60V175L135 235V120Z" fill="#164e63"/><path d="M270 60V175L135 235V120Z" fill="#0e7490"/><path d="M0 60L135 0L270 60L135 120Z" fill="url(#cyan)"/>
+  <circle cx="135" cy="57" r="32" fill="#ecfeff"/><circle cx="135" cy="47" r="12" fill="#0e7490"/><path d="M111 82Q135 52 159 82" fill="#0e7490"/>
+  <text x="135" y="158" fill="#fff" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700">STUDENTS</text><text x="135" y="190" fill="#cffafe" text-anchor="middle" font-family="Arial" font-size="15">Profiles • Skills • Goals</text>
+ </g>
+ <g transform="translate(995 100)">
+  <path d="M0 60L135 0L270 60L135 120Z" fill="#831843"/><path d="M0 60V175L135 235V120Z" fill="#500724"/><path d="M270 60V175L135 235V120Z" fill="#9d174d"/><path d="M0 60L135 0L270 60L135 120Z" fill="url(#pink)"/>
+  <circle cx="135" cy="57" r="32" fill="#fdf2f8"/><path d="M115 75V47L135 30L155 47V75Z" fill="#be185d"/>
+  <text x="135" y="158" fill="#fff" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700">MENTORS</text><text x="135" y="190" fill="#fce7f3" text-anchor="middle" font-family="Arial" font-size="15">Guidance • Network</text>
+ </g>
+ <g transform="translate(135 470)">
+  <path d="M0 60L135 0L270 60L135 120Z" fill="#115e59"/><path d="M0 60V175L135 235V120Z" fill="#134e4a"/><path d="M270 60V175L135 235V120Z" fill="#0f766e"/><path d="M0 60L135 0L270 60L135 120Z" fill="#5eead4"/>
+  <rect x="98" y="32" width="74" height="54" rx="8" fill="#f0fdfa"/><path d="M110 47H160M110 60H160M110 73H145" stroke="#0f766e" stroke-width="5"/>
+  <text x="135" y="158" fill="#fff" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700">OPPORTUNITIES</text><text x="135" y="190" fill="#ccfbf1" text-anchor="middle" font-family="Arial" font-size="15">Internships • Jobs • Projects</text>
+ </g>
+ <g transform="translate(995 470)">
+  <path d="M0 60L135 0L270 60L135 120Z" fill="#92400e"/><path d="M0 60V175L135 235V120Z" fill="#78350f"/><path d="M270 60V175L135 235V120Z" fill="#b45309"/><path d="M0 60L135 0L270 60L135 120Z" fill="url(#gold)"/>
+  <path d="M95 85V37H175V85M105 72L124 53L143 68L164 43" fill="none" stroke="#fff7ed" stroke-width="7" stroke-linejoin="round"/>
+  <text x="135" y="158" fill="#fff" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700">SKILL ROADMAPS</text><text x="135" y="190" fill="#ffedd5" text-anchor="middle" font-family="Arial" font-size="15">Analyze • Improve • Progress</text>
+ </g>
+</g>
+<g font-family="Arial" text-anchor="middle"><text x="700" y="54" fill="#fff" font-size="34" font-weight="700" letter-spacing="2">YOUR CAREER. ONE CONNECTED ECOSYSTEM.</text><text x="700" y="91" fill="#cbd5e1" font-size="18">An intelligent bridge between people, skills, mentorship and opportunity</text></g>
+<g fill="#a5f3fc"><circle cx="700" cy="365" r="7"/><circle cx="310" cy="205" r="6"/><circle cx="1090" cy="205" r="6"/><circle cx="310" cy="570" r="6"/><circle cx="1090" cy="570" r="6"/></g>
+</svg>
