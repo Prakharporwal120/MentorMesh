@@ -1,26 +1,24 @@
-# OS Files
+# Operating System Files
 .DS_Store
 Thumbs.db
-desktop.ini
 
-# Python & Virtual Environments
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 .Python
-venv/
-.venv/
-env/
+backend/venv/
+backend/env/
 .pytest_cache/
 *.sqlite3
+backend/mentormesh.db
 *.db
-!*.example.db
 
-# Node & Frontend
-node_modules/
-dist/
-.vite/
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
@@ -29,10 +27,9 @@ yarn-error.log*
 .env
 .env.local
 .env.*.local
-*.env
+backend/.env
+frontend/.env.local
 
-# IDE & Editors
+# IDE
 .vscode/
 .idea/
-*.swp
-*.swo
