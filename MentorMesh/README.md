@@ -6,7 +6,7 @@
 
 **An AI-assisted career, mentorship & opportunity ecosystem — built to turn skills into meaningful connections.**
 
-<p align="center"><img src="assets/mentormesh-isometric.svg" alt="MentorMesh AI isometric ecosystem illustration" width="100%"></p>
+<p align="center"><img src="assets/mentormesh-3d-ecosystem.svg" alt="MentorMesh AI isometric ecosystem illustration" width="100%"></p>
 
 <p align="center"><em>Explore the ecosystem map below — a visual overview of how people, skills and opportunities connect.</em></p>
 
@@ -257,6 +257,15 @@ Matching logic is designed to make recommendations easier to understand by surfa
 
 ## 🏛️ System Architecture
 
+<div align="center">
+
+### 🧊 The MentorMesh Engine — Layered Architecture
+
+<img src="assets/mentormesh-architecture.svg" alt="MentorMesh full-stack architecture diagram" width="100%">
+
+</div>
+
+
 > **Layered architecture:** the React client communicates with FastAPI over REST. The backend coordinates authentication, domain services, persistence and the AI/matching layer.
 
 ```mermaid
@@ -283,6 +292,13 @@ flowchart TB
 
 ### 🔄 Core user journey
 
+<div align="center">
+
+<img src="assets/mentormesh-user-flow.svg" alt="MentorMesh user journey flowchart" width="100%">
+
+</div>
+
+
 ```mermaid
 flowchart LR
     A([Create account / Sign in]) --> B[Complete profile & skills]
@@ -302,6 +318,7 @@ flowchart LR
 ```
 
 ### 🧠 AI recommendation flow
+
 
 ```mermaid
 flowchart TD
@@ -473,6 +490,19 @@ Explore the `docs/` directory for deeper technical and product context. Key docu
 - **Payments:** Marketplace payment flow is currently demonstrative; connect and verify a real payment provider before handling money.
 - **Database persistence:** The deployed backend currently uses its configured default SQLite storage. On an ephemeral hosting filesystem, data may not survive restarts or redeployments; durable production use requires persistent storage or a managed database.
 - **LLM availability:** The live deployment uses deterministic mode unless a third-party provider is explicitly configured.
+
+---
+
+## 🧬 Product Experience Map
+
+| Experience | What users can do | Outcome |
+|:--|:--|:--|
+| 🎯 Discover | Explore roles, internships and projects | Find relevant opportunities |
+| 🧑‍🏫 Connect | Reach mentors and alumni | Get guidance and perspective |
+| 🧠 Understand | Review skill matches and gaps | Make informed career decisions |
+| 🗺️ Progress | Follow learning milestones | Build job-relevant skills |
+| 🤝 Collaborate | Find teammates and startup partners | Turn ideas into projects |
+| 🛡️ Stay aware | Review trust signals and report concerns | Make safer opportunity decisions |
 
 ---
 
