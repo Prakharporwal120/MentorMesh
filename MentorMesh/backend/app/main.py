@@ -8,7 +8,7 @@ from .routers import (
     auth, alumni, recommendations, requests, messages, users,
     opportunities, matching, teammates, roadmaps, startup_lab,
     portfolio, recruiter, college, admin, notifications, subscriptions,
-    career_chat, team_skills, trust_safety, marketplace
+    career_chat, team_skills, trust_safety
 )
 
 @asynccontextmanager
@@ -55,7 +55,6 @@ app.include_router(subscriptions.router)
 app.include_router(career_chat.router)
 app.include_router(team_skills.router)
 app.include_router(trust_safety.router)
-app.include_router(marketplace.router)
 
 # Preserved Alumni & Mentorship Module Routers
 app.include_router(alumni.router)

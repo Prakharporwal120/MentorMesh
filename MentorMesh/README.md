@@ -10,7 +10,7 @@ MentorMesh AI transforms the traditional, fragmented job board and college place
 ## 🌟 Core Modules & Differentiators
 
 ### 1. Opportunity Graph AI™ & Explainable Matching
-- **Multi-Signal Heuristic Scoring:** Combines Required Skill Overlap (40%), Career Goal Alignment (20%), Project Experience (15%), Industry Interest (10%), Work Mode Preference (10%), and Availability (5%).
+- **Multi-Signal Heuristic Scoring:** Combines Required Skill Overlap (40%), Career Goal Alignment (12%), TF-IDF Profile-to-Opportunity Relevance (8%), Project Experience (15%), Industry Interest (10%), Work Mode Preference (10%), and Availability (5%).
 - **100% Explainable Breakdown:** Displays exact matched skills, missing skills, category weight points, and human-readable reasons behind every recommendation.
 - **Interactive Relationship Graph:** Visual SVG/Canvas relationship explorer linking People, Skills, Opportunities, Mentors, and Teams with interactive filtering.
 
@@ -348,3 +348,29 @@ Added the following environment variables to `backend/.env.example`:
 - Run the marketplace tests before documenting them as passing.
 - A production launch still requires real payment gateway integration, verified payment webhooks, refunds and dispute handling, secure mentor payouts, and appropriate database migrations.
 
+
+
+## AI Platform Upgrade
+
+The backend now includes a transparent career-knowledge retrieval layer, optional OpenAI/Gemini generation, a small retrieval evaluation suite, and Docker Compose deployment files. The retrieval layer currently uses TF-IDF/cosine similarity over a curated local knowledge base; it does **not** claim to use neural embeddings or a hosted vector database. External generation is optional and requires the relevant provider key. Without a key, the existing deterministic advisor remains available.
+
+### Configure optional AI generation
+
+Copy `backend/.env.example` to `backend/.env`. Set `AI_PROVIDER=auto` to select OpenAI or Gemini from the available API key, or explicitly select `openai`, `gemini`, or `deterministic`. Never commit `backend/.env`.
+
+### Run with Docker Compose
+
+```bash
+cp backend/.env.example backend/.env
+# Edit backend/.env and set a strong JWT_SECRET before exposing the service.
+docker compose up --build
+```
+
+Open `http://localhost:8080`; the API is proxied through `/api/` and The backend API and Swagger UI are available at `http://localhost:8000` and `http://localhost:8000/docs`; the backend container publishes port 8000 for API inspection. The frontend container proxies application `/api/` calls to the backend.
+
+### Evaluate retrieval
+
+```bash
+cd backend
+python -m pytest tests/test_rag_retriever.py tests/test_ai_evaluation.py tests/test_llm_provider.py
+```
