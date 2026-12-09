@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+<title id="title">MentorMesh AI — isometric platform illustration</title>
+<desc id="desc">A 3D-inspired isometric illustration showing a central AI career hub connected to students, mentors, opportunities and skill roadmaps.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10172b"/><stop offset="1" stop-color="#1d3150"/></linearGradient>
+ <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#36c8d8"/></linearGradient>
+ <linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#334b76"/><stop offset="1" stop-color="#182944"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="12"/><feOffset dy="12"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="620" rx="28" fill="url(#bg)"/>
+<g opacity=".15" stroke="#9db8e9" stroke-width="1"><path d="M0 120H1200M0 220H1200M0 320H1200M0 420H1200M0 520H1200"/><path d="M150 0V620M300 0V620M450 0V620M600 0V620M750 0V620M900 0V620M1050 0V620"/></g>
+<g fill="none" stroke="#7dd3fc" stroke-width="3" stroke-dasharray="8 10" opacity=".8"><path d="M600 275L280 170"/><path d="M600 275L925 165"/><path d="M600 300L300 450"/><path d="M600 300L930 450"/></g>
+<g filter="url(#shadow)">
+ <g transform="translate(485 205)">
+  <path d="M0 70L115 5L230 70L115 137Z" fill="#263d65"/><path d="M0 70V185L115 252V137Z" fill="#1b2d4b"/><path d="M230 70V185L115 252V137Z" fill="url(#side)"/>
+  <path d="M0 70L115 5L230 70L115 137Z" fill="url(#top)" stroke="#b8c7ff" stroke-width="2"/>
+  <path d="M58 70L115 38L172 70L115 103Z" fill="#101a31" opacity=".9"/>
+  <circle cx="115" cy="69" r="23" fill="#f8fafc"/><path d="M105 70L112 77L127 59" fill="none" stroke="#7c3aed" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="115" y="166" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="700">AI CAREER HUB</text>
+  <text x="115" y="193" fill="#b9c8e6" text-anchor="middle" font-family="Arial,sans-serif" font-size="13">MentorMesh Core</text>
+ </g>
+ <g transform="translate(120 95)">
+  <path d="M0 42L105 0L210 42L105 84Z" fill="#314d79"/><path d="M0 42V115L105 157V84Z" fill="#1d3150"/><path d="M210 42V115L105 157V84Z" fill="#243b61"/><path d="M0 42L105 0L210 42L105 84Z" fill="#256b85"/>
+  <circle cx="105" cy="41" r="23" fill="#e0f2fe"/><circle cx="105" cy="34" r="8" fill="#256b85"/><path d="M89 57Q105 38 121 57" fill="#256b85"/>
+  <text x="105" y="111" text-anchor="middle" fill="#fff" font-family="Arial" font-size="16" font-weight="700">STUDENTS</text>
+ </g>
+ <g transform="translate(820 90)">
+  <path d="M0 42L105 0L210 42L105 84Z" fill="#314d79"/><path d="M0 42V115L105 157V84Z" fill="#1d3150"/><path d="M210 42V115L105 157V84Z" fill="#243b61"/><path d="M0 42L105 0L210 42L105 84Z" fill="#7c3aed"/>
+  <circle cx="105" cy="40" r="23" fill="#ede9fe"/><path d="M91 53V37L105 26L119 37V53Z" fill="#7c3aed"/><path d="M98 53V42H112V53" fill="#ede9fe"/>
+  <text x="105" y="111" text-anchor="middle" fill="#fff" font-family="Arial" font-size="16" font-weight="700">MENTORS</text>
+ </g>
+ <g transform="translate(120 390)">
+  <path d="M0 42L105 0L210 42L105 84Z" fill="#314d79"/><path d="M0 42V115L105 157V84Z" fill="#1d3150"/><path d="M210 42V115L105 157V84Z" fill="#243b61"/><path d="M0 42L105 0L210 42L105 84Z" fill="#0f766e"/>
+  <rect x="82" y="23" width="46" height="34" rx="5" fill="#ccfbf1"/><path d="M90 32H120M90 40H120M90 48H110" stroke="#0f766e" stroke-width="3"/>
+  <text x="105" y="111" text-anchor="middle" fill="#fff" font-family="Arial" font-size="16" font-weight="700">OPPORTUNITIES</text>
+ </g>
+ <g transform="translate(820 390)">
+  <path d="M0 42L105 0L210 42L105 84Z" fill="#314d79"/><path d="M0 42V115L105 157V84Z" fill="#1d3150"/><path d="M210 42V115L105 157V84Z" fill="#243b61"/><path d="M0 42L105 0L210 42L105 84Z" fill="#b45309"/>
+  <path d="M83 54V28H127V54M90 45L100 35L110 44L121 31" fill="none" stroke="#ffedd5" stroke-width="4" stroke-linejoin="round"/>
+  <text x="105" y="111" text-anchor="middle" fill="#fff" font-family="Arial" font-size="16" font-weight="700">SKILL ROADMAPS</text>
+ </g>
+</g>
+<g fill="#dbeafe" font-family="Arial,sans-serif"><text x="600" y="48" text-anchor="middle" font-size="29" font-weight="700">ONE CONNECTED CAREER ECOSYSTEM</text><text x="600" y="78" text-anchor="middle" font-size="15" fill="#9fb4d8">People • Skills • Mentorship • Opportunities • AI</text></g>
+<g fill="#67e8f9"><circle cx="600" cy="275" r="5"/><circle cx="280" cy="170" r="5"/><circle cx="925" cy="165" r="5"/><circle cx="300" cy="450" r="5"/><circle cx="930" cy="450" r="5"/></g>
+</svg>
