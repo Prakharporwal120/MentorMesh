@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="850" viewBox="0 0 1400 850">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1225"/><stop offset="1" stop-color="#1e293b"/></linearGradient><linearGradient id="a" x2="1" y2="1"><stop stop-color="#818cf8"/><stop offset="1" stop-color="#6d28d9"/></linearGradient><linearGradient id="b" x2="1" y2="1"><stop stop-color="#67e8f9"/><stop offset="1" stop-color="#0e7490"/></linearGradient><linearGradient id="c" x2="1" y2="1"><stop stop-color="#6ee7b7"/><stop offset="1" stop-color="#047857"/></linearGradient><filter id="s"><feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dy="7"/><feComponentTransfer><feFuncA type="linear" slope=".3"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="1400" height="850" rx="28" fill="url(#bg)"/>
+<text x="700" y="58" fill="#fff" font-family="Arial" font-size="34" font-weight="700" text-anchor="middle">MENTORMESH • FULL-STACK SYSTEM ARCHITECTURE</text>
+<text x="700" y="91" fill="#94a3b8" font-family="Arial" font-size="17" text-anchor="middle">Client → API → Domain Services → Intelligence & Persistence</text>
+<g filter="url(#s)" font-family="Arial" text-anchor="middle">
+ <rect x="80" y="150" width="1240" height="115" rx="20" fill="#172554" stroke="#818cf8" stroke-width="2"/>
+ <text x="700" y="190" fill="#c7d2fe" font-size="18" font-weight="700">PRESENTATION LAYER</text>
+ <rect x="130" y="207" width="320" height="40" rx="10" fill="url(#a)"/><text x="290" y="234" fill="#fff" font-size="18" font-weight="700">React 19 + Vite UI</text>
+ <rect x="540" y="207" width="320" height="40" rx="10" fill="#334155"/><text x="700" y="234" fill="#fff" font-size="18">Role-based dashboards</text>
+ <rect x="950" y="207" width="320" height="40" rx="10" fill="#334155"/><text x="1110" y="234" fill="#fff" font-size="18">API client / REST</text>
+ <rect x="80" y="330" width="1240" height="130" rx="20" fill="#172554" stroke="#22d3ee" stroke-width="2"/>
+ <text x="700" y="370" fill="#a5f3fc" font-size="18" font-weight="700">APPLICATION / API LAYER</text>
+ <rect x="150" y="390" width="300" height="48" rx="10" fill="url(#b)"/><text x="300" y="421" fill="#082f49" font-size="18" font-weight="700">FastAPI Application</text>
+ <rect x="550" y="390" width="300" height="48" rx="10" fill="#155e75"/><text x="700" y="421" fill="#ecfeff" font-size="18">Auth • JWT • RBAC</text>
+ <rect x="950" y="390" width="300" height="48" rx="10" fill="#155e75"/><text x="1100" y="421" fill="#ecfeff" font-size="18">Routers • Validation</text>
+ <rect x="80" y="525" width="1240" height="135" rx="20" fill="#102b2a" stroke="#34d399" stroke-width="2"/>
+ <text x="700" y="565" fill="#a7f3d0" font-size="18" font-weight="700">DOMAIN & INTELLIGENCE SERVICES</text>
+ <rect x="120" y="585" width="245" height="52" rx="10" fill="url(#c)"/><text x="242" y="617" fill="#052e2b" font-size="17" font-weight="700">Career & Mentorship</text>
+ <rect x="410" y="585" width="245" height="52" rx="10" fill="#115e59"/><text x="532" y="617" fill="#ecfdf5" font-size="17">Opportunity Matching</text>
+ <rect x="700" y="585" width="245" height="52" rx="10" fill="#115e59"/><text x="822" y="617" fill="#ecfdf5" font-size="17">TF-IDF Retrieval</text>
+ <rect x="990" y="585" width="245" height="52" rx="10" fill="#115e59"/><text x="1112" y="617" fill="#ecfdf5" font-size="17">Trust & Safety</text>
+ <rect x="80" y="720" width="580" height="90" rx="18" fill="#3b1d12" stroke="#fb923c" stroke-width="2"/>
+ <text x="370" y="755" fill="#fed7aa" font-size="18" font-weight="700">PERSISTENCE</text><text x="370" y="785" fill="#fff7ed" font-size="17">SQLAlchemy • Configured database (SQLite default)</text>
+ <rect x="740" y="720" width="580" height="90" rx="18" fill="#312e81" stroke="#a78bfa" stroke-width="2"/>
+ <text x="1030" y="755" fill="#ddd6fe" font-size="18" font-weight="700">OPTIONAL EXTERNAL AI PROVIDERS</text><text x="1030" y="785" fill="#fff" font-size="17">OpenAI / Gemini adapters (when configured)</text>
+</g>
+<g fill="none" stroke="#c4b5fd" stroke-width="4" stroke-linecap="round"><path d="M700 265V330" /><path d="M700 460V525"/><path d="M370 660V720"/><path d="M1030 660V720"/></g>
+<g fill="#c4b5fd"><path d="M690 319L700 330L710 319Z"/><path d="M690 514L700 525L710 514Z"/><path d="M360 709L370 720L380 709Z"/><path d="M1020 709L1030 720L1040 709Z"/></g>
+</svg>
