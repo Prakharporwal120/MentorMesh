@@ -67,7 +67,9 @@ MentorMesh AI is designed with clean architectural boundaries, separating user p
 - **Service Layer (`app/services/`):**
   - `matching_engine.py`: Encapsulates Opportunity Graph AI matching heuristics. Calculates multi-signal affinity scores between candidates, opportunities, alumni mentors, and projects.
   - `startup_validator.py`: Contains the 14-section lean startup hypothesis engine that synthesizes customer discovery questions, ICP personas, and MVP roadmaps.
-  - `llm_provider.py`: Clean provider abstraction. If external keys (`OPENAI_API_KEY` or `GEMINI_API_KEY`) are present, it enables cloud LLM inference; if absent, it falls back seamlessly to deterministic local synthesis without errors.
+  - `rag_retriever.py`: Dependency-free TF-IDF/cosine retrieval over curated career knowledge. Returns source IDs, relevance scores, and matched terms for transparent grounding. This is lexical retrieval, not a neural embedding model.
+  - `llm_provider.py`: Optional OpenAI Chat Completions and Gemini `generateContent` adapters. Provider selection is controlled by `AI_PROVIDER`; `auto` selects a configured key, and provider/network failures return control to the deterministic advisor fallback.
+  - `ai_evaluation.py`: Repeatable retrieval evaluation set with per-query results and Recall@K.
   - `message_generator.py`: Generates context-aware cold outreach drafts for 4 distinct tones.
 
 ---
@@ -95,3 +97,21 @@ Opportunity Requirements (Skills)   ──┘      (40% Skills, 20% Goals,      
 ## 4. Production Deployment Topology
 
 In a production environment, the frontend static assets are hosted on a CDN (e.g., Cloudflare Pages / Vercel), while the FastAPI backend runs inside a containerized Uvicorn ASGI cluster managed by Gunicorn behind an Nginx reverse proxy, backed by a managed PostgreSQL database.
+
+
+## 5. Career Assistant Retrieval and Generation Flow
+
+1. The authenticated career-chat endpoint passes the learner profile, current question, and recent conversation to the career-advisor service.
+2. `rag_retriever.py` ranks curated career-knowledge chunks using TF-IDF vectors and cosine similarity. Each result includes its source ID, score, and matched terms.
+3. If `AI_PROVIDER=openai` or `AI_PROVIDER=gemini` is configured with its matching API key, the provider adapter sends the profile and retrieved context to the selected model.
+4. If no provider is configured, or a provider request fails, the existing deterministic career-advisor rules remain the fallback.
+5. `ai_evaluation.py` evaluates retrieval relevance on a small fixed test set. It does not claim to evaluate factuality or general LLM quality.
+
+## 6. Container Deployment
+
+The repository includes `backend/Dockerfile`, `frontend/Dockerfile`, `frontend/nginx.conf`, and `docker-compose.yml`. The frontend container serves the Vite build through Nginx and proxies `/api/` to the backend service. The backend stores its SQLite database in the named `mentormesh_data` volume for local container deployments. Create `backend/.env` from `backend/.env.example` before running Compose, and replace development secrets before any public deployment.
+
+
+### 2.3 Explainable Opportunity Relevance
+
+Opportunity scoring retains its 100-point total and adds an 8-point TF-IDF cosine text-relevance signal between the candidate profile and opportunity description. Career-goal alignment is now 12 points; the other existing weights remain unchanged. The local text matcher is deterministic and explainable, but it is not a neural embedding model.

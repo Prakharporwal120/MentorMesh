@@ -2,6 +2,19 @@ import re
 from typing import Dict, Any, List, Optional
 from ..models import User
 from .llm_provider import llm_service
+from .rag_retriever import retrieve_career_context
+
+
+def _append_retrieved_knowledge(advice: str, retrieved_context: List[Dict[str, Any]]) -> str:
+    """Attach concise, traceable retrieval evidence to local fallback advice."""
+    relevant = [item for item in retrieved_context if item.get("score", 0) >= 0.08]
+    if not relevant:
+        return advice
+    lines = ["\n\n#### 📚 Retrieved Career Knowledge\n"]
+    for item in relevant[:2]:
+        excerpt = item["content"][:240].rstrip()
+        lines.append(f"- **{item['title']}** (`{item['id']}`, relevance {item['score']:.2f}): {excerpt}…\n")
+    return advice + "".join(lines)
 
 def generate_career_advice(user: User, user_prompt: str, recent_history: Optional[List[Dict[str, str]]] = None) -> str:
     """
@@ -17,18 +30,32 @@ def generate_career_advice(user: User, user_prompt: str, recent_history: Optiona
     institution = user.institution_name or "University"
     experience = user.experience_years or 0
 
-    # If external LLM is configured and available, we can query it
+    # Retrieve grounded career knowledge for both external and local responses.
+    retrieved_context = retrieve_career_context(user_prompt, top_k=3)
     if llm_service.is_external_available():
-        context = {
-            "name": user_name,
-            "target_role": target_role,
-            "skills": skills,
-            "career_goal": career_goal,
-            "prompt": user_prompt
+        profile_context = {
+            "name": user_name, "target_role": target_role, "skills": skills,
+            "career_goal": career_goal, "institution": institution,
+            "experience_years": experience,
         }
-        res = llm_service.analyze_startup_idea(context)
-        if res and isinstance(res, str):
-            return res
+        knowledge = "\n\n".join(
+            f"[{item['title']}] {item['content']}" for item in retrieved_context
+        ) or "No directly relevant knowledge chunks were retrieved."
+        system_prompt = (
+            "You are MentorMesh, a practical and responsible career assistant. "
+            "Use the supplied profile and retrieved knowledge. Do not invent credentials, "
+            "job openings, or facts. Clearly label assumptions, give actionable steps, "
+            "and use concise Markdown. If retrieval is not relevant, say so."
+        )
+        user_context = (
+            f"User profile: {profile_context}\n\n"
+            f"Recent conversation: {recent_history or []}\n\n"
+            f"Retrieved career knowledge: {knowledge}\n\n"
+            f"User question: {user_prompt}"
+        )
+        generated = llm_service.generate_text(system_prompt, user_context)
+        if generated:
+            return generated
 
     prompt_lower = user_prompt.lower()
 
@@ -73,7 +100,7 @@ def generate_career_advice(user: User, user_prompt: str, recent_history: Optiona
         advice += f"1. **Mini-Project Milestone:** Build a production-grade service incorporating **{missing[0] if missing else 'Distributed Caching'}**.\n"
         advice += f"2. **Evidence Showcase:** Deploy the project with live demo links and a comprehensive README in your **Proof-of-Skill Portfolio**.\n"
         advice += f"3. **Alumni Validation:** Schedule a 20-minute mock architecture review with a verified MentorMesh alumnus in the **{target_role}** track."
-        return advice
+        return _append_retrieved_knowledge(advice, retrieved_context)
 
     # Intent 2: Mock Interview & System Design Prep
     elif any(k in prompt_lower for k in ["interview", "mock", "system design", "questions", "prep", "behavioral"]):
@@ -88,7 +115,7 @@ def generate_career_advice(user: User, user_prompt: str, recent_history: Optiona
         advice += "2. *'What are the most common architecture mistakes you see candidates make in system design rounds?'*\n"
         advice += "3. *'How does your engineering team measure code quality and production readiness during code reviews?'*\n\n"
         advice += "💡 **Pro Tip:** Use MentorMesh's **Networking Message Generator** to send a structured inquiry specifically highlighting your discussion agenda!"
-        return advice
+        return _append_retrieved_knowledge(advice, retrieved_context)
 
     # Intent 3: Cold Outreach & Networking Strategy
     elif any(k in prompt_lower for k in ["message", "cold", "outreach", "reach out", "connect", "email", "mentor"]):
@@ -100,7 +127,7 @@ def generate_career_advice(user: User, user_prompt: str, recent_history: Optiona
         advice += "#### Example Outreach Template:\n"
         advice += f"> *\"Hi [Mentor Name], I'm {user_name}, studying at {institution} and focusing on {target_role}. I saw your work at [Company] and would love 15 minutes of guidance on how you approached system architecture transitions. Looking forward to learning from your journey!\"*\n\n"
         advice += "✨ *You can generate customized drafts in 4 tailored tones on the **Message Generator** page!*"
-        return advice
+        return _append_retrieved_knowledge(advice, retrieved_context)
 
     # Intent 4: Portfolio & Proof-of-Skill
     elif any(k in prompt_lower for k in ["portfolio", "project", "github", "resume", "proof"]):
@@ -116,7 +143,7 @@ def generate_career_advice(user: User, user_prompt: str, recent_history: Optiona
         advice += "   - *Tech:* Multi-signal heuristic scoring or vector embeddings.\n"
         advice += "   - *Key Proof:* Transparent match score breakdowns and human-readable reasoning.\n\n"
         advice += "📌 *Add these to your **Proof-of-Skill Portfolio** tab with live deployment and GitHub code links to earn verified recruiter trust badges!*"
-        return advice
+        return _append_retrieved_knowledge(advice, retrieved_context)
 
     # Default: Comprehensive Strategic Career Guidance
     else:
@@ -131,4 +158,4 @@ def generate_career_advice(user: User, user_prompt: str, recent_history: Optiona
         advice += "- *\"How do I prepare for a mock system design interview?\"*\n"
         advice += "- *\"Suggest high-impact portfolio projects using React and FastAPI.\"*\n"
         advice += "- *\"How do I write cold outreach messages to alumni?\"*"
-        return advice
+        return _append_retrieved_knowledge(advice, retrieved_context)
