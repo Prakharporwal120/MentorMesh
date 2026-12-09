@@ -6,6 +6,10 @@
 
 **An AI-assisted career, mentorship & opportunity ecosystem — built to turn skills into meaningful connections.**
 
+<p align="center"><img src="assets/mentormesh-isometric.svg" alt="MentorMesh AI isometric ecosystem illustration" width="100%"></p>
+
+<p align="center"><em>Explore the ecosystem map below — a visual overview of how people, skills and opportunities connect.</em></p>
+
 <p>
   <a href="https://mentormesh-ai-web.onrender.com"><img src="https://img.shields.io/badge/🌐_Live_Demo-Visit_MentorMesh-7C3AED?style=for-the-badge" alt="Live Demo"></a>
   <a href="https://mentormesh-ai-api.onrender.com/docs"><img src="https://img.shields.io/badge/📘_API-Swagger_Docs-16A34A?style=for-the-badge" alt="API Docs"></a>
@@ -37,6 +41,8 @@
 ---
 
 ## 🧭 Navigate
+
+[![Project](https://img.shields.io/badge/PROJECT-MentorMesh-6D5EF5?style=for-the-badge)](https://github.com/prakriti-02/MentorMesh) [![Live](https://img.shields.io/badge/STATUS-Live%20Demo-16A34A?style=for-the-badge)](https://mentormesh-ai-web.onrender.com) [![Docs](https://img.shields.io/badge/API-Swagger-0284C7?style=for-the-badge)](https://mentormesh-ai-api.onrender.com/docs)
 
 - [💡 What is MentorMesh?](#-what-is-mentormesh)
 - [🤝 Project Story & Contributions](#-project-story--contributions)
@@ -236,45 +242,81 @@ Matching logic is designed to make recommendations easier to understand by surfa
 
 | Layer | Tools & Technologies |
 |:---|:---|
-| 🎨 Frontend | React 19 · Vite · React Router · JavaScript · CSS |
-| ⚡ Backend | Python · FastAPI · Uvicorn |
-| 🗃️ Data | SQLAlchemy · SQLite (local) · PostgreSQL-compatible configuration |
+| 🎨 Frontend | ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black) ![Vite](https://img.shields.io/badge/Vite-Build-646CFF?logo=vite&logoColor=white) · React Router · JavaScript · CSS |
+| ⚡ Backend | ![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white) · Uvicorn |
+| 🗃️ Data | ![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-ORM-D71F00?logo=sqlalchemy&logoColor=white) · SQLite (local) · PostgreSQL-compatible configuration |
 | 🔐 Security | JWT authentication · PBKDF2 password hashing · Role-based access |
 | 🧠 AI | TF-IDF · Cosine Similarity · Optional OpenAI/Gemini adapters |
-| 🧪 Testing | Pytest · Vitest |
-| 🐳 DevOps | Docker · Docker Compose · Nginx |
-| ☁️ Hosting | Render |
+| 🧪 Testing | ![Pytest](https://img.shields.io/badge/Pytest-Tests-0A9EDC?logo=pytest&logoColor=white) · Vitest |
+| 🐳 DevOps | ![Docker](https://img.shields.io/badge/Docker-Containers-2496ED?logo=docker&logoColor=white) · Docker Compose · Nginx |
+| ☁️ Hosting | ![Render](https://img.shields.io/badge/Render-Cloud-46E3B7?logo=render&logoColor=black) |
 
 </div>
 
 ---
 
-## 🏛️ Architecture at a Glance
+## 🏛️ System Architecture
 
-```text
-                 ┌──────────────────────────────┐
-                 │       React + Vite UI        │
-                 │ Dashboards • Career • Jobs   │
-                 └──────────────┬───────────────┘
-                                │ HTTP / REST
-                                ▼
-                 ┌──────────────────────────────┐
-                 │       FastAPI Backend        │
-                 │ Auth • Routers • Services    │
-                 └───────┬──────────────┬───────┘
-                         │              │
-                         ▼              ▼
-              ┌────────────────┐  ┌─────────────────┐
-              │ SQLAlchemy DB  │  │ AI / Matching   │
-              │ SQLite / PG    │  │ TF-IDF + Rules  │
-              └────────────────┘  └────────┬────────┘
-                                           │ optional
-                                           ▼
-                                  ┌─────────────────┐
-                                  │ OpenAI / Gemini │
-                                  │ Provider APIs   │
-                                  └─────────────────┘
+> **Layered architecture:** the React client communicates with FastAPI over REST. The backend coordinates authentication, domain services, persistence and the AI/matching layer.
+
+```mermaid
+flowchart TB
+    U[Student / Mentor / Recruiter] --> UI[React 19 + Vite Frontend]
+    UI -->|HTTPS / REST JSON| API[FastAPI Application]
+    API --> AUTH[Authentication & RBAC]
+    API --> ROUTES[API Routers]
+    ROUTES --> SERVICES[Domain Services]
+    SERVICES --> DB[(SQLAlchemy Data Layer)]
+    SERVICES --> MATCH[Skill Matching & Recommendations]
+    SERVICES --> RAG[TF-IDF Retrieval / Career Assistant]
+    RAG -. optional configured provider .-> LLM[OpenAI / Gemini Adapter]
+    DB --> SQLITE[(Configured Database)]
+    classDef client fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef backend fill:#ede9fe,stroke:#7c3aed,color:#2e1065
+    classDef ai fill:#ccfbf1,stroke:#0f766e,color:#134e4a
+    classDef data fill:#ffedd5,stroke:#c2410c,color:#431407
+    class UI client
+    class API,AUTH,ROUTES,SERVICES backend
+    class MATCH,RAG,LLM ai
+    class DB,SQLITE data
 ```
+
+### 🔄 Core user journey
+
+```mermaid
+flowchart LR
+    A([Create account / Sign in]) --> B[Complete profile & skills]
+    B --> C{Choose a goal}
+    C --> D[Find opportunities]
+    C --> E[Connect with mentors]
+    C --> F[Explore career roadmap]
+    C --> G[Find teammates]
+    D --> H[Save / Apply / Track]
+    E --> I[Request mentorship]
+    F --> J[Build missing skills]
+    G --> K[Collaborate on an idea]
+    H --> L([Review progress])
+    I --> L
+    J --> L
+    K --> L
+```
+
+### 🧠 AI recommendation flow
+
+```mermaid
+flowchart TD
+    P[Profile, skills or career question] --> Q[Normalize input]
+    Q --> R[Retrieve relevant knowledge with TF-IDF]
+    R --> S[Calculate similarity / matching signals]
+    S --> T[Prepare explainable context]
+    T --> V{LLM provider configured?}
+    V -->|No| W[Deterministic response]
+    V -->|Yes| X[Configured provider adapter]
+    W --> Y[Career guidance + reasons]
+    X --> Y
+```
+
+<sub>Diagrams describe the intended application flow and current code-level components; optional provider calls depend on environment configuration.</sub>
 
 ### Repository layout
 
@@ -431,6 +473,12 @@ Explore the `docs/` directory for deeper technical and product context. Key docu
 - **Payments:** Marketplace payment flow is currently demonstrative; connect and verify a real payment provider before handling money.
 - **Database persistence:** The deployed backend currently uses its configured default SQLite storage. On an ephemeral hosting filesystem, data may not survive restarts or redeployments; durable production use requires persistent storage or a managed database.
 - **LLM availability:** The live deployment uses deterministic mode unless a third-party provider is explicitly configured.
+
+---
+
+## 🔎 Project Keywords
+
+`AI Career Assistant` · `Mentorship Platform` · `Career Development` · `Skill Gap Analysis` · `Explainable Matching` · `TF-IDF Retrieval` · `RAG-style Retrieval` · `Opportunity Discovery` · `Alumni Networking` · `Team Formation` · `Startup Collaboration` · `FastAPI` · `React` · `Python` · `Docker` · `Render Deployment` · `JWT Authentication` · `REST API` · `Student Career Platform`
 
 ---
 
