@@ -1,6 +1,7 @@
 import re
 from typing import List, Dict, Any, Tuple, Optional
 from ..models import User, Opportunity, Project, CollaborationProject, AlumniProfile
+from .semantic_matcher import semantic_similarity
 
 def parse_skills(text: Optional[str]) -> List[str]:
     if not text:
@@ -44,7 +45,8 @@ def score_opportunity(
     Explainable Opportunity Matching Engine
     Weights:
       - Skill alignment: 40%
-      - Career-goal alignment: 20%
+      - Career-goal alignment: 12%
+      - Profile-to-opportunity text relevance (TF-IDF cosine): 8%
       - Project / experience relevance: 15%
       - Industry alignment: 10%
       - Work-mode / location preference: 10%
@@ -100,23 +102,35 @@ def score_opportunity(
         skill_score = 30
         reasons.append("Open entry requirements matching your foundational skill profile")
 
-    # B. Career Goal & Role Alignment (Max 20)
+    # B. Career goal alignment (max 12) + profile/opportunity TF-IDF relevance (max 8)
     career_goal_score = 5
     user_goal = ((user.target_role or "") + " " + (user.career_goal or "")).lower()
-    opp_title = opportunity.title.lower()
-    opp_desc = opportunity.description.lower()
+    opp_title = (opportunity.title or "").lower()
+    opp_desc = (opportunity.description or "").lower()
 
     if user_goal.strip():
         keywords = [w for w in re.split(r'[\s,]+', user_goal) if len(w) > 3]
         matches = [kw for kw in keywords if kw in opp_title or kw in opp_desc]
         if matches:
-            career_goal_score = 20
+            career_goal_score = 12
             reasons.append(f"Direct role alignment with your stated target: '{matches[0]}'")
         else:
-            career_goal_score = 10
-            reasons.append("Relevant opportunity in an adjacent career track")
+            career_goal_score = 6
+            reasons.append("Potentially adjacent to your stated career goal")
     else:
-        career_goal_score = 12
+        career_goal_score = 7
+
+    profile_text = " ".join([
+        user.target_role or "", user.career_goal or "", user.headline or "",
+        user.bio or "", user.skills or "",
+    ])
+    opportunity_text = " ".join([
+        opportunity.title or "", opportunity.description or "",
+        opportunity.required_skills or "", opportunity.organization_name or "",
+    ])
+    semantic_score = round(semantic_similarity(profile_text, opportunity_text) * 8)
+    if semantic_score >= 4:
+        reasons.append("Profile context is textually relevant to this opportunity")
 
     # C. Project & Practical Evidence Relevance (Max 15)
     project_score = 5
@@ -171,11 +185,12 @@ def score_opportunity(
     else:
         avail_score = 3
 
-    total_score = min(100, max(15, skill_score + career_goal_score + project_score + industry_score + work_mode_score + avail_score))
+    total_score = min(100, max(15, skill_score + career_goal_score + semantic_score + project_score + industry_score + work_mode_score + avail_score))
 
     breakdown = {
         "skill_alignment": skill_score,
         "career_goal_alignment": career_goal_score,
+        "semantic_relevance": semantic_score,
         "project_experience": project_score,
         "industry_alignment": industry_score,
         "work_mode_preference": work_mode_score,
